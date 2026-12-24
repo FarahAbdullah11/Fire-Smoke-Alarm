@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f6fa" />
+  <title>EmberWatch | Fire & Smoke Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="main-content" id="overview">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="EmberWatch home">
+        <span class="brand-mark">E</span>
+        <span><strong>EmberWatch</strong><small>FIRE &amp; SMOKE MONITOR</small></span>
+      </a>
+      <div class="topbar-copy">
+        <div class="eyebrow">FIRE SAFETY / MONITORING CENTER</div>
+        <h1>System overview</h1>
+        <p class="subtitle">Monitor environmental conditions and review fire-risk indicators.</p>
+      </div>
+      <div class="top-actions">
+        <span class="demo-pill"><span class="pulse-dot"></span> DEMO DATA</span>
+        <button class="button button-quiet" id="pause-button" type="button">Ⅱ &nbsp; Pause simulation</button>
+      </div>
+    </header>
+
+    <section class="status-banner" id="status-banner" aria-live="polite">
+      <div class="status-symbol" id="status-symbol">✓</div>
+      <div class="status-copy">
+        <span class="status-kicker">CURRENT SYSTEM CONDITION</span>
+        <strong id="overall-status">Conditions look normal</strong>
+        <span id="status-description">No simulated warning conditions are currently active.</span>
+      </div>
+      <div class="status-updated"><span class="online-dot"></span> Updated <strong id="last-updated">just now</strong></div>
+    </section>
+
+    <section class="section-block" id="sensors">
+      <div class="section-heading">
+        <div><span class="eyebrow">ENVIRONMENTAL INPUTS</span><h2>Sensor readings</h2></div>
+        <span class="muted small">Values update every 2 seconds in demo mode</span>
+      </div>
+      <div class="sensor-grid">
+        <article class="sensor-card">
+          <div class="sensor-card-head"><span class="sensor-icon temp-icon">°</span><span class="sensor-tag">SENSOR 01</span><span class="mini-state" id="temp-state">NORMAL</span></div>
+          <div class="sensor-name">Temperature</div>
+          <div class="reading"><strong id="temperature-value">24.6</strong><span>°C</span></div>
+          <div class="meter"><span id="temperature-meter" class="meter-fill temp-fill" style="width:25%"></span></div>
+          <div class="sensor-foot"><span>Environmental heat</span><span id="temperature-note">Within expected range</span></div>
+        </article>
+
+        <article class="sensor-card">
+          <div class="sensor-card-head"><span class="sensor-icon smoke-icon">≋</span><span class="sensor-tag">SENSOR 02</span><span class="mini-state" id="smoke-state">NORMAL</span></div>
+          <div class="sensor-name">Smoke level</div>
+          <div class="reading"><strong id="smoke-value">115</strong><span>raw value</span></div>
+          <div class="meter"><span id="smoke-meter" class="meter-fill smoke-fill" style="width:12%"></span></div>
+          <div class="sensor-foot"><span>Smoke / gas sensor</span><span id="smoke-note">Low sensor reading</span></div>
+        </article>
+
+        <article class="sensor-card">
+          <div class="sensor-card-head"><span class="sensor-icon flame-icon">♨</span><span class="sensor-tag">SENSOR 03</span><span class="mini-state" id="flame-state">CLEAR</span></div>
+          <div class="sensor-name">Flame detection</div>
+          <div class="reading flame-reading"><strong id="flame-value">Not detected</strong></div>
+          <div class="flame-track"><span id="flame-indicator" class="flame-indicator"></span></div>
+          <div class="sensor-foot"><span>Digital flame sensor</span><span id="flame-note">No flame signal</span></div>
+        </article>
+      </div>
+      <p class="disclaimer">Demo thresholds are placeholders. Replace them with calibrated values for your exact sensors before real testing.</p>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">RECENT ACTIVITY</span><h2>Sensor trends</h2></div>
+          <span class="chart-legend"><i class="legend-temp"></i> Temperature <i class="legend-smoke"></i> Smoke (scaled)</span>
+        </div>
+        <div class="chart-wrap"><canvas id="trend-chart" aria-label="Temperature and smoke trend chart"></canvas></div>
+        <div class="chart-axis"><span>Older</span><span>Most recent</span></div>
+      </article>
+
+      <article class="panel ai-panel" id="ai-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">INTELLIGENCE LAYER</span><h2>AI assessment</h2></div>
+          <span class="ai-chip">MODEL PLACEHOLDER</span>
+        </div>
+        <div class="ai-orb">✳</div>
+        <div class="ai-result" id="ai-result">No elevated risk indicated</div>
+        <p class="ai-description" id="ai-description">This is a rule-based demo status, not a prediction from a trained AI model.</p>
+        <div class="confidence-row"><span>Demo risk indicator</span><strong id="risk-score">8 / 100</strong></div>
+        <div class="confidence-bar"><span id="risk-bar" style="width:8%"></span></div>
+        <div class="ai-note"><strong>When connected:</strong> the backend will pass compatible sensor features to your selected pre-trained model and display its actual output here.</div>
+      </article>
+    </section>
+
+    <section class="panel alerts-panel" id="alerts">
+      <div class="panel-heading">
+        <div><span class="eyebrow">EVENT LOG</span><h2>Recent alerts</h2></div>
+        <button class="text-button" id="clear-alerts" type="button">Clear demo history</button>
+      </div>
+      <div class="alert-list" id="alert-list">
+        <div class="empty-state">No alerts yet. Events will appear here when a demo threshold is crossed.</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>EMBERWATCH · STUDENT IOT PROTOTYPE</span>
+      <span>Not a certified life-safety system. Do not use as a replacement for approved fire alarms.</span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
